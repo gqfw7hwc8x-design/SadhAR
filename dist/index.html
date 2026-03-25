@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <title>SadhAR — Emergency Response Training</title>
+    <!-- Preconnect to font origins early -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- Preload the GLTF model so the browser starts fetching before JS loads -->
+    <link rel="preload" href="/scene.gltf" as="fetch" crossorigin />
+    <link rel="preload" href="/scene.bin" as="fetch" crossorigin />
+    <!-- Load fonts non-render-blocking via media swap trick -->
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Press+Start+2P&family=Share+Tech+Mono&display=swap" />
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Press+Start+2P&family=Share+Tech+Mono&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Press+Start+2P&family=Share+Tech+Mono&display=swap" rel="stylesheet" /></noscript>
+    <script type="module" crossorigin src="/assets/index-DlzpeQWp.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/three-Byz_xMRv.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-C22ZZAUS.css">
+  </head>
+  <body>
+    <!-- LOADING SCREEN -->
+    <div id="loading-screen">
+      <div class="loading-content">
+        <div class="loading-logo">
+          <span class="logo-sadh">SADH</span><span class="logo-ar">AR</span>
+        </div>
+        <div class="loading-subtitle">EMERGENCY RESPONSE TRAINING</div>
+        <div class="loading-bar-container">
+          <div class="loading-bar"></div>
+        </div>
+        <div class="loading-status">INITIALIZING SYSTEMS...</div>
+        <button id="start-btn" class="hidden">
+          <span class="btn-icon">&#9654;</span> START TRAINING
+        </button>
+      </div>
+      <div class="scan-lines"></div>
+    </div>
+
+    <!-- AR VIEW -->
+    <div id="ar-container" class="hidden">
+      <video id="camera-feed" autoplay playsinline></video>
+      <canvas id="three-canvas"></canvas>
+
+      <!-- HUD Overlay -->
+      <div id="hud">
+        <div class="hud-top">
+          <div class="hud-logo"><span class="logo-sadh">SADH</span><span class="logo-ar">AR</span></div>
+          <div class="hud-status">
+            <span class="status-dot"></span>
+            <span id="hud-status-text">AR ACTIVE</span>
+          </div>
+        </div>
+        <div class="hud-corners">
+          <div class="corner tl"></div>
+          <div class="corner tr"></div>
+          <div class="corner bl"></div>
+          <div class="corner br"></div>
+        </div>
+        <div class="hud-bottom">
+          <div class="hud-instruction" id="hud-instruction">
+            <span class="pulse-icon">◎</span> TAP THE BODY TO BEGIN EMERGENCY TRAINING
+          </div>
+          <button id="reposition-btn" class="reposition-btn">⟲ REPOSITION</button>
+        </div>
+        <div class="scan-lines"></div>
+      </div>
+
+      <!-- Body tap indicator -->
+      <div id="body-prompt" class="hidden">
+        <div class="prompt-ring"></div>
+        <div class="prompt-text">TAP TO LEARN</div>
+        <div class="prompt-sub">SELECT A SCENARIO</div>
+      </div>
+
+      <!-- Scenario Selection Panel -->
+      <div id="scenario-panel" class="hidden">
+        <div class="panel-content">
+          <div class="panel-header">
+            <div class="panel-icon">⚕</div>
+            <h2>EMERGENCY TRAINING</h2>
+            <p class="panel-desc">What scenario do you want to learn?</p>
+          </div>
+          <div id="scenario-grid" class="scenario-grid"></div>
+          <button id="close-scenarios" class="close-btn">✕ CLOSE</button>
+        </div>
+      </div>
+
+      <!-- Education Detail Panel -->
+      <div id="education-panel" class="hidden">
+        <div class="edu-content">
+          <div class="edu-header">
+            <div id="edu-icon" class="edu-icon"></div>
+            <h2 id="edu-title"></h2>
+            <div id="edu-severity" class="severity-badge"></div>
+            <button id="narrate-btn" class="narrate-btn">🔊 NARRATE</button>
+          </div>
+          <div id="edu-description" class="edu-description"></div>
+          <div class="edu-section">
+            <h3><span class="section-icon">⚠</span> SYMPTOMS TO IDENTIFY</h3>
+            <ul id="edu-symptoms"></ul>
+          </div>
+          <div class="edu-section">
+            <h3><span class="section-icon">▶</span> EMERGENCY ACTION STEPS</h3>
+            <ol id="edu-steps"></ol>
+          </div>
+          <div class="edu-section warning-section">
+            <h3><span class="section-icon">!</span> CRITICAL WARNINGS</h3>
+            <div id="edu-warnings"></div>
+          </div>
+          <div id="edu-cpr-guide" class="edu-section cpr-section hidden">
+            <h3><span class="section-icon">♥</span> CPR RHYTHM GUIDE</h3>
+            <div class="cpr-metronome">
+              <div class="cpr-beat" id="cpr-beat"></div>
+              <div class="cpr-text">100-120 compressions/min</div>
+              <button id="cpr-toggle" class="cpr-btn">START METRONOME</button>
+            </div>
+          </div>
+          <div class="edu-footer">
+            <button id="back-to-scenarios" class="action-btn back-btn">
+              ← BACK TO SCENARIOS
+            </button>
+            <button id="call-emergency" class="action-btn emergency-btn">
+              <span class="emergency-icon">☎</span> CALL 911
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </body>
+</html>
